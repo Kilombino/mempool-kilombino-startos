@@ -2,19 +2,19 @@ import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 const notes = {
   en_US:
-    'Up to date with mempool.kilombino.com (images v3.2.1-k2): the mining pools list with the latest BLAKE2b miners, the YSH (Your Security Hashrate) texts, and the header names updated. The New PoW Scarcity figure needs a daily UTXO-set measurement that this package does not run yet, so it stays hidden here.',
+    'Prices from NonKYC (images v3.2.1-k3): Neoxa is shutting down, so the USD price of BTCB2 (header, conversions, price history) and the "1 BTC =" Poolsats figure now come from NonKYC\'s BTCB2/USDT and BTCB2/BTC markets. Neoxa is only a fallback while it still answers.',
   es_ES:
-    'Al día con mempool.kilombino.com (imágenes v3.2.1-k2): la lista de pools con los últimos mineros BLAKE2b, los textos del YSH (Your Security Hashrate) y los nombres del cabecero actualizados. La cifra de New PoW Scarcity necesita una medición diaria del conjunto de UTXO que este paquete aún no hace, así que aquí no se muestra.',
+    'Precios de NonKYC (imágenes v3.2.1-k3): Neoxa cierra, así que el precio en USD de BTCB2 (cabecero, conversiones, histórico) y la cifra «1 BTC =» en Poolsats salen ahora de los mercados BTCB2/USDT y BTCB2/BTC de NonKYC. Neoxa queda solo de reserva mientras siga contestando.',
   de_DE:
-    'Auf dem Stand von mempool.kilombino.com (Images v3.2.1-k2): die Liste der Mining-Pools mit den neuesten BLAKE2b-Minern, die YSH-Texte (Your Security Hashrate) und die Namen in der Kopfzeile aktualisiert. Die Zahl „New PoW Scarcity“ braucht eine tägliche Messung des UTXO-Sets, die dieses Paket noch nicht durchführt; sie bleibt hier ausgeblendet.',
+    'Preise von NonKYC (Images v3.2.1-k3): Neoxa wird eingestellt, daher kommen der USD-Preis von BTCB2 und der Wert „1 BTC =“ in Poolsats jetzt von den NonKYC-Märkten BTCB2/USDT und BTCB2/BTC. Neoxa dient nur noch als Ersatz, solange es antwortet.',
   pl_PL:
-    'Zgodne z mempool.kilombino.com (obrazy v3.2.1-k2): lista pul z najnowszymi górnikami BLAKE2b, teksty YSH (Your Security Hashrate) i nazwy w nagłówku zaktualizowane. Wartość New PoW Scarcity wymaga codziennego pomiaru zbioru UTXO, którego ten pakiet jeszcze nie wykonuje, więc tutaj jest ukryta.',
+    'Ceny z NonKYC (obrazy v3.2.1-k3): Neoxa kończy działalność, więc cena BTCB2 w USD i wartość „1 BTC =” w Poolsats pochodzą teraz z rynków BTCB2/USDT i BTCB2/BTC na NonKYC. Neoxa jest tylko zapasowym źródłem, dopóki odpowiada.',
   fr_FR:
-    "À jour avec mempool.kilombino.com (images v3.2.1-k2) : la liste des pools avec les derniers mineurs BLAKE2b, les textes du YSH (Your Security Hashrate) et les noms de l'en-tête mis à jour. Le chiffre New PoW Scarcity demande une mesure quotidienne de l'ensemble des UTXO que ce paquet ne fait pas encore ; il reste masqué ici.",
+    "Prix depuis NonKYC (images v3.2.1-k3) : Neoxa ferme, donc le prix en USD du BTCB2 et le chiffre « 1 BTC = » en Poolsats viennent maintenant des marchés BTCB2/USDT et BTCB2/BTC de NonKYC. Neoxa ne sert plus que de secours tant qu'il répond.",
 }
 
 export const current = VersionInfo.of({
-  version: '3.2.1:1',
+  version: '3.2.1:2',
   releaseNotes: notes,
   migrations: {
     up: async ({ effects }) => {},
