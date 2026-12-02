@@ -1,5 +1,7 @@
+import type { T } from '@start9labs/start-sdk'
 import type { autoconfig as knotsAutoconfig } from 'knots-blake2b-startos/startos/actions/config/autoconfig'
 import { configJson } from './fileModels/mempool-config.json'
+import { storeJson } from './fileModels/store.json'
 import { i18n } from './i18n'
 import {
   electrsDescription,
@@ -7,7 +9,7 @@ import {
   nodeDescription,
 } from './manifest/i18n'
 import { sdk } from './sdk'
-import { indexerId, lightningId, nodeId, settled } from './utils'
+import { indexerId, LightningId, nodeId, settled } from './utils'
 
 // The node's Auto-Configure action, typed from its package. Only the id is used
 // at runtime; importing the action itself would bundle that package's native
@@ -54,8 +56,22 @@ const electrsPruned = sdk.Dependency.required(indexerId, {
   healthChecks: ['electrs', 'sync'],
 })
 
-// Lightning Fork's `chain-identity` check confirms its node is on the BLAKE2b chain.
-const lightningFork = sdk.Dependency.optional(lightningId, {
+// The Lightning node the Lightning tab reads, when it is on: Lightning Fork or
+// Lightning XBT (Enable Lightning chooses). Only the chosen one is required.
+// Its `chain-identity` check confirms its node is on the BLAKE2b chain.
+const chosen = async (effects: T.Effects, id: LightningId) => {
+  const enabled = await settled(() =>
+    configJson.read((c) => c.LIGHTNING.ENABLED).const(effects),
+  )
+  if (!enabled) return false
+  const node =
+    (await settled(() =>
+      storeJson.read((s) => s.lightningNode).const(effects),
+    )) ?? 'lightning-fork'
+  return node === id
+}
+
+const lightningFork = sdk.Dependency.optional('lightning-fork', {
   description: lndDescription,
   metadata: {
     title: 'Lightning Fork',
@@ -64,13 +80,24 @@ const lightningFork = sdk.Dependency.optional(lightningId, {
   kind: 'running',
   versionRange: '>=0.21.3-beta.16:0',
   healthChecks: ['lnd', 'sync-progress', 'chain-identity'],
-  enabled: async ({ effects }) =>
-    !!(await settled(() =>
-      configJson.read((c) => c.LIGHTNING.ENABLED).const(effects),
-    )),
+  enabled: async ({ effects }) => chosen(effects, 'lightning-fork'),
+})
+
+const lightningXbt = sdk.Dependency.optional('lightning-xbt', {
+  description: lndDescription,
+  metadata: {
+    title: 'Lightning XBT',
+    icon: 'https://raw.githubusercontent.com/Kilombino/lightning-xbt-startos/lightning-xbt/icon.png',
+  },
+  kind: 'running',
+  // 0.21.6-beta.23:0 is the first Lightning XBT release.
+  versionRange: '>=0.21.6-beta.23:0',
+  healthChecks: ['lnd', 'sync-progress', 'chain-identity'],
+  enabled: async ({ effects }) => chosen(effects, 'lightning-xbt'),
 })
 
 export const dependencies = sdk.Dependencies.of()
   .addDependency(node)
   .addDependency(electrsPruned)
   .addDependency(lightningFork)
+  .addDependency(lightningXbt)

@@ -9,7 +9,7 @@ import { LangDict } from './default'
 // fork's options; their shared lines are upstream's translations. The entries
 // they replace stay where they are, because an index is never reused.
 //
-// 89 to 94 are Mempool Kilombino's own strings.
+// 89 to 94, 96 and 97 are Mempool Kilombino's own strings.
 
 export default {
   es_ES: {
@@ -103,6 +103,8 @@ export default {
     92: 'Mapa de nodos',
     93: 'El mapa de nodos está listo',
     94: 'El mapa de nodos no está listo',
+    96: '- Lightning Fork: la pestaña Lightning muestra la red Lightning de la cadena BLAKE2b tal como la ve Lightning Fork en este servidor.\n- Lightning XBT: lo mismo, desde Lightning XBT en este servidor.\n- Ninguno: la pestaña Lightning se oculta.',
+    97: 'Lightning XBT',
   },
   de_DE: {
     0: 'Mempool wird gestartet',
@@ -195,6 +197,8 @@ export default {
     92: 'Node-Karte',
     93: 'Die Node-Karte ist bereit',
     94: 'Die Node-Karte ist nicht bereit',
+    96: '- Lightning Fork: Der Lightning-Tab zeigt das Lightning-Netzwerk der BLAKE2b-Chain, wie Lightning Fork auf diesem Server es sieht.\n- Lightning XBT: dasselbe, von Lightning XBT auf diesem Server.\n- Keiner: Der Lightning-Tab wird ausgeblendet.',
+    97: 'Lightning XBT',
   },
   pl_PL: {
     0: 'Uruchamianie Mempool',
@@ -287,6 +291,8 @@ export default {
     92: 'Mapa węzłów',
     93: 'Mapa węzłów jest gotowa',
     94: 'Mapa węzłów nie jest gotowa',
+    96: '- Lightning Fork: karta Lightning pokazuje sieć Lightning łańcucha BLAKE2b tak, jak widzi ją Lightning Fork na tym serwerze.\n- Lightning XBT: to samo, z Lightning XBT na tym serwerze.\n- Brak: karta Lightning jest ukryta.',
+    97: 'Lightning XBT',
   },
   fr_FR: {
     0: 'Démarrage de Mempool',
@@ -379,5 +385,7 @@ export default {
     92: 'Carte des nœuds',
     93: 'La carte des nœuds est prête',
     94: "La carte des nœuds n'est pas prête",
+    96: "- Lightning Fork : l'onglet Lightning affiche le réseau Lightning de la chaîne BLAKE2b tel que le voit Lightning Fork sur ce serveur.\n- Lightning XBT : la même chose, depuis Lightning XBT sur ce serveur.\n- Aucun : l'onglet Lightning est masqué.",
+    97: 'Lightning XBT',
   },
 } satisfies Record<string, LangDict>

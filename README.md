@@ -55,7 +55,7 @@ are not probed (`TOR_PROXY=none`).
 | `nodesmap` | `/data` (nodes-map)                          | `dbip.mmdb`, `registry.json`, `public.json` |
 
 The node's `main` volume is mounted read-only at `/mnt/bitcoind` in `api` and `nodes-map` for the
-RPC cookie; with Lightning on, Lightning Fork's `main` volume at `/mnt/lnd` in `api`.
+RPC cookie; with Lightning on, the chosen Lightning node's (Lightning Fork's or Lightning XBT's) `main` volume at `/mnt/lnd` in `api`.
 
 ## Configuration
 
@@ -65,7 +65,7 @@ RPC cookie; with Lightning on, Lightning Fork's `main` volume at `/mnt/lnd` in `
 `POOLS_UPDATE_DELAY` (new BLAKE2b miners get tagged), `CORE_RPC.COOKIE_PATH`
 `/mnt/bitcoind/.cookie`. `init/watchHosts.ts` writes the bridge addresses of the node
 (`CORE_RPC`), Electrs Pruned (`ELECTRUM`, and `MEMPOOL.BACKEND: electrum`) and, with Lightning on,
-Lightning Fork (`LND.REST_API_URL`).
+the chosen Lightning node (`LND.REST_API_URL`).
 
 ## Dependencies
 
@@ -73,7 +73,8 @@ Lightning Fork (`LND.REST_API_URL`).
 | ---------------- | -------- | ------------------- | ----------------------------------- |
 | `knots-blake2b`  | required | `>=29.4.3:0`        | `node`, `chain`                     |
 | `electrs-pruned` | required | `>=0.11.1:48`       | `electrs`, `sync`                   |
-| `lightning-fork` | optional, on with Enable Lightning | `>=0.21.3-beta.16:0` | `lnd`, `sync-progress`, `chain-identity` |
+| `lightning-fork` | optional, on when Enable Lightning picks it | `>=0.21.3-beta.16:0` | `lnd`, `sync-progress`, `chain-identity` |
+| `lightning-xbt` | optional, on when Enable Lightning picks it | `>=0.21.6-beta.23:0` | `lnd`, `sync-progress`, `chain-identity` |
 
 A critical task on `knots-blake2b` asks its Auto-Configure action for `prune: 0` and
 `txindex: true`: this fork resolves confirmed transactions with `getrawtransaction` and no block
@@ -81,8 +82,9 @@ hash, which needs txindex (Mempool Pruned is the variant that does not).
 
 ## Actions
 
-- **Enable Lightning** (`enable-lightning`) — toggles `LIGHTNING.ENABLED` with the LND backend
-  against Lightning Fork's read-only macaroon.
+- **Enable Lightning** (`enable-lightning`) — None, Lightning Fork or Lightning XBT: sets
+  `LIGHTNING.ENABLED` with the LND backend against the chosen node's read-only macaroon, and keeps
+  the choice in `startos-store.json` on the `config` volume (missing = Lightning Fork).
 - **Indexing and Performance** (`indexing-and-performance`) — poll/projection profile,
   statistics, log level, block summaries / goggles / audit / CPFP indexing.
 - **Clear Backend Cache** (`clear-backend-cache`) — only while stopped.

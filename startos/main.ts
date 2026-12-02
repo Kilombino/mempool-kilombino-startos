@@ -3,13 +3,13 @@ import { totalmem } from 'os'
 import type { manifest as knotsManifest } from 'knots-blake2b-startos/startos/manifest'
 import type { manifest as lndManifest } from 'lnd-startos/startos/manifest'
 import { configJson } from './fileModels/mempool-config.json'
+import { storeJson } from './fileModels/store.json'
 import { i18n } from './i18n'
 import { sdk } from './sdk'
 import {
   apiPort,
   btcMountpoint,
   cookiePath,
-  lightningId,
   lndMountpoint,
   nodeId,
   nodeRpcBridge,
@@ -148,9 +148,13 @@ export const main = sdk.setupMain(async ({ effects }) => {
     })
 
   if (config.LIGHTNING.ENABLED) {
+    const lightningNode =
+      (await settled(() =>
+        storeJson.read((s) => s.lightningNode).const(effects),
+      )) ?? 'lightning-fork'
     backendMounts = backendMounts.mountDependency<typeof lndManifest>({
-      // Lightning Fork's volume is laid out as LND's.
-      dependencyId: lightningId as 'lnd',
+      // Lightning Fork's volume, and Lightning XBT's, are laid out as LND's.
+      dependencyId: lightningNode as 'lnd',
       volumeId: 'main',
       subpath: null,
       mountpoint: lndMountpoint,

@@ -91,6 +91,8 @@ const dict = {
   'Nodes Map': 92,
   'The nodes map is ready': 93,
   'The nodes map is not ready': 94,
+  "- Lightning Fork: the Lightning tab shows the BLAKE2b chain's Lightning network as Lightning Fork on this server sees it.\n- Lightning XBT: the same, from Lightning XBT on this server.\n- None: the Lightning tab is hidden.": 96,
+  'Lightning XBT': 97,
 } as const
 
 export type I18nKey = keyof typeof dict

@@ -1,4 +1,5 @@
 import { configJson } from '../fileModels/mempool-config.json'
+import { storeJson } from '../fileModels/store.json'
 import { sdk } from '../sdk'
 import {
   electrumBridge,
@@ -9,7 +10,8 @@ import {
 } from '../utils'
 
 /**
- * Pins the node's, Electrs Pruned's and (with Lightning on) Lightning Fork's
+ * Pins the node's, Electrs Pruned's and (with Lightning on) the chosen
+ * Lightning node's (Lightning Fork or Lightning XBT)
  * bridge addresses into mempool-config.json. Each read is reactive, so this
  * re-runs, and main restarts the backend, only when an address changes. An
  * absent dependency is left out rather than written as a fake address, and
@@ -21,7 +23,14 @@ export const watchHosts = sdk.setupOnInit(async (effects, _) => {
   )
   const node = await nodeRpcBridge(effects)
   const electrum = await electrumBridge(effects)
-  const lndRest = lightning?.ENABLED ? await lndRestBridge(effects) : null
+  const lightningNode = lightning?.ENABLED
+    ? ((await settled(() =>
+        storeJson.read((s) => s.lightningNode).const(effects),
+      )) ?? 'lightning-fork')
+    : null
+  const lndRest = lightningNode
+    ? await lndRestBridge(effects, lightningNode)
+    : null
 
   await configJson.merge(
     effects,

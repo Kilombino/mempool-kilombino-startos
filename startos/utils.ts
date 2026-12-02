@@ -40,8 +40,13 @@ export const lndMountpoint = '/mnt/lnd'
 
 /** The node this explorer reads: Knots (BLAKE2b) Companion. */
 export const nodeId = 'knots-blake2b'
-/** Lightning Fork: LND on the BLAKE2b chain, same API and volume layout as LND. */
-export const lightningId = 'lightning-fork'
+/**
+ * The Lightning nodes the Lightning tab can read: Paul's Lightning Fork, and
+ * Kilombino's Lightning XBT, which is Lightning Fork under its own package id.
+ * Both are LND on the BLAKE2b chain, with LND's API and volume layout.
+ */
+export const lightningIds = ['lightning-fork', 'lightning-xbt'] as const
+export type LightningId = (typeof lightningIds)[number]
 /** The Electrum server for address lookups. */
 export const indexerId = 'electrs-pruned'
 
@@ -95,11 +100,11 @@ export const electrumBridge = (effects: T.Effects) =>
     })
     .const()
 
-/** Lightning Fork's REST bridge address, `null` until its wallet is unlocked. */
-export const lndRestBridge = (effects: T.Effects) =>
+/** The chosen Lightning node's REST bridge address, `null` until its wallet is unlocked. */
+export const lndRestBridge = (effects: T.Effects, packageId: LightningId) =>
   sdk.host
     .getBridgeAddress(effects, {
-      packageId: lightningId,
+      packageId,
       hostId: controlHostId,
       internalPort: restPort,
     })

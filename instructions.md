@@ -10,7 +10,7 @@
 
 - A **Web UI**: blocks, transactions, addresses, fees and the mempool of the Bitcoin BLAKE2b chain (BTC), with the mining dashboard and BTC prices of mempool.kilombino.com.
 - The **Bitcoin Nodes World Map** on the dashboard and at `/nodes-map/`: every hour your node's known peers on this chain are contacted and placed on a map.
-- An optional **Lightning** tab with the Lightning network of this chain, from Lightning Fork.
+- An optional **Lightning** tab with the Lightning network of this chain, from Lightning Fork or Lightning XBT.
 - Its own database; there is nothing to configure.
 
 It installs alongside the official Mempool and Mempool Pruned.
@@ -27,7 +27,7 @@ Open the **Web UI**. The first start indexes the mining history of the chain, so
 
 ### Actions
 
-- **Enable Lightning** — show the Lightning network from Lightning Fork on this server in the Lightning tab. Lightning Fork must be installed, running and have a wallet.
+- **Enable Lightning** — show the Lightning network from Lightning Fork or Lightning XBT on this server in the Lightning tab, or None to hide it. The node chosen must be installed, running and have a wallet.
 - **Indexing and Performance** — how often the explorer polls the node, mempool statistics, the log level, and the optional indexes (block summaries, goggles, block audit, CPFP). An index you turn on is backfilled on the next start, which can take hours.
 - **Clear Backend Cache** — with the service stopped, deletes the backend's mempool cache; use it if the backend fails to start while loading it.
 
