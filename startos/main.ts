@@ -3,7 +3,7 @@ import { totalmem } from 'os'
 import type { manifest as knotsManifest } from 'knots-blake2b-startos/startos/manifest'
 import type { manifest as lndManifest } from 'lnd-startos/startos/manifest'
 import { configJson } from './fileModels/mempool-config.json'
-import { storeJson } from './fileModels/store.json'
+import { chosenNode, storeJson } from './fileModels/store.json'
 import { i18n } from './i18n'
 import { sdk } from './sdk'
 import {
@@ -11,7 +11,6 @@ import {
   btcMountpoint,
   cookiePath,
   lndMountpoint,
-  nodeId,
   nodeRpcBridge,
   nodesMapPort,
   settled,
@@ -54,6 +53,10 @@ export const main = sdk.setupMain(async ({ effects }) => {
 
   const config = await settled(() => configJson.read().const(effects))
   if (!config) throw new Error('Config file not found')
+
+  // Knots (BLAKE2b) Companion or Bitcoin Knots (Bitcoin Node and Indexer). Both
+  // volumes are `main`, with the cookie at the root, laid out alike for us.
+  const nodeId = await chosenNode(effects)
 
   // V8 old-space heap ceiling for the mempool backend, scaled to the RAM
   // StartOS grants service containers (host MemTotal less its own 1 GiB reserve).
@@ -139,8 +142,8 @@ export const main = sdk.setupMain(async ({ effects }) => {
       type: 'file',
     })
     .mountDependency<typeof knotsManifest>({
-      // Read-only, for the RPC cookie.
-      dependencyId: nodeId,
+      // Read-only, for the RPC cookie. (Typed from the Companion's manifest.)
+      dependencyId: nodeId as 'knots-blake2b',
       volumeId: 'main',
       subpath: null,
       mountpoint: btcMountpoint,
@@ -193,7 +196,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
         readonly: false,
       })
       .mountDependency<typeof knotsManifest>({
-        dependencyId: nodeId,
+        dependencyId: nodeId as 'knots-blake2b',
         volumeId: 'main',
         subpath: null,
         mountpoint: btcMountpoint,
@@ -201,7 +204,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
       }),
     'nodes-map',
   )
-  const nodeRpc = await nodeRpcBridge(effects)
+  const nodeRpc = await nodeRpcBridge(effects, nodeId)
 
   const mariaSub = sdk.SubContainer.of(
     effects,

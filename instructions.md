@@ -17,9 +17,11 @@ It installs alongside the official Mempool and Mempool Pruned.
 
 ## Getting set up
 
-1. Install **Bitcoin Knots (BLAKE2b) Companion** and **Electrs Pruned**.
-2. Install Mempool Kilombino. A task appears on Knots (BLAKE2b) Companion asking for a **full node with the transaction index on** (pruning off, txindex on). Run it. This explorer looks transactions up in the node itself, so it needs the whole chain and the index: turning pruning off makes the node download the full chain again, which takes a while and needs the disk space for it.
-3. Wait for the node and Electrs Pruned to finish syncing, then start Mempool Kilombino.
+1. Install a node and an Electrum server for the BLAKE2b chain, one of these pairs:
+   - **Bitcoin Knots (BLAKE2b) Companion** and **Electrs Pruned** (the default), or
+   - **Bitcoin Knots** (version 29.4.3 or later) and **Fulcrum (BLAKE2b)**, as offered on the mempool.guide and Kilombino registries.
+2. Install Mempool Kilombino. If you use the second pair, run the **Bitcoin Node and Indexer** action and choose Bitcoin Knots and Fulcrum (BLAKE2b). A task appears on the chosen node asking for a **full node with the transaction index on** (pruning off, txindex on). Run it. This explorer looks transactions up in the node itself, so it needs the whole chain and the index: turning pruning off makes the node download the full chain again, which takes a while and needs the disk space for it.
+3. Wait for the node and the Electrum server to finish syncing, then start Mempool Kilombino.
 
 ## Using it
 
@@ -27,6 +29,7 @@ Open the **Web UI**. The first start indexes the mining history of the chain, so
 
 ### Actions
 
+- **Bitcoin Node and Indexer** — which node (Knots (BLAKE2b) Companion or Bitcoin Knots) and which Electrum server (Electrs Pruned or Fulcrum (BLAKE2b)) the explorer reads. Only the chosen ones are required. Switching keeps the explorer's database: both nodes are on the same chain.
 - **Enable Lightning** — show the Lightning network from Lightning Fork or Lightning XBT on this server in the Lightning tab, or None to hide it. The node chosen must be installed, running and have a wallet.
 - **Indexing and Performance** — how often the explorer polls the node, mempool statistics, the log level, and the optional indexes (block summaries, goggles, block audit, CPFP). An index you turn on is backfilled on the next start, which can take hours.
 - **Clear Backend Cache** — with the service stopped, deletes the backend's mempool cache; use it if the backend fails to start while loading it.

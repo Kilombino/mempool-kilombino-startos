@@ -9,7 +9,7 @@ import { LangDict } from './default'
 // fork's options; their shared lines are upstream's translations. The entries
 // they replace stay where they are, because an index is never reused.
 //
-// 89 to 94, 96 and 97 are Mempool Kilombino's own strings.
+// 89 to 94 and 96 to 107 are Mempool Kilombino's own strings.
 
 export default {
   es_ES: {
@@ -105,6 +105,16 @@ export default {
     94: 'El mapa de nodos no está listo',
     96: '- Lightning Fork: la pestaña Lightning muestra la red Lightning de la cadena BLAKE2b tal como la ve Lightning Fork en este servidor.\n- Lightning XBT: lo mismo, desde Lightning XBT en este servidor.\n- Ninguno: la pestaña Lightning se oculta.',
     97: 'Lightning XBT',
+    98: 'Nodo Bitcoin e indexador',
+    99: 'Elija el nodo Bitcoin y el servidor Electrum que lee este explorador',
+    100: 'Nodo Bitcoin',
+    101: '- Bitcoin Knots (BLAKE2b) Companion: el nodo de Paul Lamb para la cadena BLAKE2b (paquete knots-blake2b).\n- Bitcoin Knots: Bitcoin Knots con el id estándar de Bitcoin (paquete bitcoind), versión 29.4.3 o posterior, como en las tiendas de mempool.guide y de Kilombino.\nCualquiera de los dos debe ser un nodo completo (sin podar) con el índice de transacciones activado; una tarea lo pide.',
+    102: 'Bitcoin Knots (BLAKE2b) Companion',
+    103: 'Bitcoin Knots',
+    104: 'Servidor Electrum',
+    105: '- Electrs Pruned: el servidor Electrum de Paul Lamb, que funciona sobre Bitcoin Knots (BLAKE2b) Companion.\n- Fulcrum (BLAKE2b): la variante BLAKE2b de Fulcrum, que funciona sobre Bitcoin Knots.\nEl que elija debe estar instalado, sincronizado y en ejecución en este servidor.',
+    106: 'Electrs Pruned',
+    107: 'Fulcrum (BLAKE2b)',
   },
   de_DE: {
     0: 'Mempool wird gestartet',
@@ -199,6 +209,16 @@ export default {
     94: 'Die Node-Karte ist nicht bereit',
     96: '- Lightning Fork: Der Lightning-Tab zeigt das Lightning-Netzwerk der BLAKE2b-Chain, wie Lightning Fork auf diesem Server es sieht.\n- Lightning XBT: dasselbe, von Lightning XBT auf diesem Server.\n- Keiner: Der Lightning-Tab wird ausgeblendet.',
     97: 'Lightning XBT',
+    98: 'Bitcoin-Node und Indexer',
+    99: 'Wählen Sie den Bitcoin-Node und den Electrum-Server, die dieser Explorer liest',
+    100: 'Bitcoin-Node',
+    101: '- Bitcoin Knots (BLAKE2b) Companion: der Node von Paul Lamb für die BLAKE2b-Chain (Paket knots-blake2b).\n- Bitcoin Knots: Bitcoin Knots unter der Standard-Bitcoin-ID (Paket bitcoind), Version 29.4.3 oder neuer, wie in den Registries von mempool.guide und Kilombino.\nBeide müssen ein vollständiger (nicht beschnittener) Node mit aktiviertem Transaktionsindex sein; eine Aufgabe fordert das an.',
+    102: 'Bitcoin Knots (BLAKE2b) Companion',
+    103: 'Bitcoin Knots',
+    104: 'Electrum-Server',
+    105: '- Electrs Pruned: der Electrum-Server von Paul Lamb, der auf Bitcoin Knots (BLAKE2b) Companion läuft.\n- Fulcrum (BLAKE2b): die BLAKE2b-Variante von Fulcrum, die auf Bitcoin Knots läuft.\nDer gewählte muss auf diesem Server installiert, synchronisiert und gestartet sein.',
+    106: 'Electrs Pruned',
+    107: 'Fulcrum (BLAKE2b)',
   },
   pl_PL: {
     0: 'Uruchamianie Mempool',
@@ -293,6 +313,16 @@ export default {
     94: 'Mapa węzłów nie jest gotowa',
     96: '- Lightning Fork: karta Lightning pokazuje sieć Lightning łańcucha BLAKE2b tak, jak widzi ją Lightning Fork na tym serwerze.\n- Lightning XBT: to samo, z Lightning XBT na tym serwerze.\n- Brak: karta Lightning jest ukryta.',
     97: 'Lightning XBT',
+    98: 'Węzeł Bitcoin i indekser',
+    99: 'Wybierz węzeł Bitcoin i serwer Electrum, z których korzysta ten eksplorator',
+    100: 'Węzeł Bitcoin',
+    101: '- Bitcoin Knots (BLAKE2b) Companion: węzeł Paula Lamba dla łańcucha BLAKE2b (pakiet knots-blake2b).\n- Bitcoin Knots: Bitcoin Knots pod standardowym identyfikatorem Bitcoin (pakiet bitcoind), wersja 29.4.3 lub nowsza, jak w repozytoriach mempool.guide i Kilombino.\nKażdy z nich musi być pełnym (nieprzyciętym) węzłem z włączonym indeksem transakcji; prosi o to zadanie.',
+    102: 'Bitcoin Knots (BLAKE2b) Companion',
+    103: 'Bitcoin Knots',
+    104: 'Serwer Electrum',
+    105: '- Electrs Pruned: serwer Electrum Paula Lamba, działający na Bitcoin Knots (BLAKE2b) Companion.\n- Fulcrum (BLAKE2b): wariant BLAKE2b serwera Fulcrum, działający na Bitcoin Knots.\nWybrany serwer musi być zainstalowany, zsynchronizowany i uruchomiony na tym serwerze.',
+    106: 'Electrs Pruned',
+    107: 'Fulcrum (BLAKE2b)',
   },
   fr_FR: {
     0: 'Démarrage de Mempool',
@@ -387,5 +417,15 @@ export default {
     94: "La carte des nœuds n'est pas prête",
     96: "- Lightning Fork : l'onglet Lightning affiche le réseau Lightning de la chaîne BLAKE2b tel que le voit Lightning Fork sur ce serveur.\n- Lightning XBT : la même chose, depuis Lightning XBT sur ce serveur.\n- Aucun : l'onglet Lightning est masqué.",
     97: 'Lightning XBT',
+    98: 'Nœud Bitcoin et indexeur',
+    99: 'Choisissez le nœud Bitcoin et le serveur Electrum que lit cet explorateur',
+    100: 'Nœud Bitcoin',
+    101: "- Bitcoin Knots (BLAKE2b) Companion : le nœud de Paul Lamb pour la chaîne BLAKE2b (paquet knots-blake2b).\n- Bitcoin Knots : Bitcoin Knots sous l'identifiant Bitcoin standard (paquet bitcoind), version 29.4.3 ou ultérieure, comme dans les registres de mempool.guide et de Kilombino.\nL'un comme l'autre doit être un nœud complet (non élagué) avec l'index des transactions activé ; une tâche le demande.",
+    102: 'Bitcoin Knots (BLAKE2b) Companion',
+    103: 'Bitcoin Knots',
+    104: 'Serveur Electrum',
+    105: '- Electrs Pruned : le serveur Electrum de Paul Lamb, qui fonctionne sur Bitcoin Knots (BLAKE2b) Companion.\n- Fulcrum (BLAKE2b) : la variante BLAKE2b de Fulcrum, qui fonctionne sur Bitcoin Knots.\nCelui que vous choisissez doit être installé, synchronisé et en marche sur ce serveur.',
+    106: 'Electrs Pruned',
+    107: 'Fulcrum (BLAKE2b)',
   },
 } satisfies Record<string, LangDict>

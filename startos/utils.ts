@@ -38,8 +38,23 @@ export const nodesMapPort = 3110
 export const btcMountpoint = '/mnt/bitcoind'
 export const lndMountpoint = '/mnt/lnd'
 
-/** The node this explorer reads: Knots (BLAKE2b) Companion. */
-export const nodeId = 'knots-blake2b'
+/**
+ * The nodes this explorer can read, both Knots on the BLAKE2b chain: Paul's
+ * Knots (BLAKE2b) Companion (`knots-blake2b`, the default and what every install
+ * from before 3.2.1:5 reads) or Bitcoin Knots under the standard `bitcoind` id
+ * (Horizon's package, also on mempool.guide and registry.kilombino.com). Each
+ * keeps its RPC cookie at the root of its `main` volume.
+ */
+export const nodeIds = ['knots-blake2b', 'bitcoind'] as const
+export type NodeId = (typeof nodeIds)[number]
+export const defaultNodeId: NodeId = 'knots-blake2b'
+/** The RPC host and port each node binds; read on the LXC bridge. */
+export const nodeRpc: Record<NodeId, { hostId: string; port: number }> = {
+  'knots-blake2b': { hostId: knotsRpcHostId, port: knotsRpcPort },
+  // horizon-btc/knots-startos startos/utils.ts: rpcHostId 'rpc', rpcPort 8332
+  // (with pruning on, a proxy answers there in front of bitcoind).
+  bitcoind: { hostId: 'rpc', port: 8332 },
+}
 /**
  * The Lightning nodes the Lightning tab can read: Paul's Lightning Fork, and
  * Kilombino's Lightning XBT, which is Lightning Fork under its own package id.
@@ -47,14 +62,30 @@ export const nodeId = 'knots-blake2b'
  */
 export const lightningIds = ['lightning-fork', 'lightning-xbt'] as const
 export type LightningId = (typeof lightningIds)[number]
-/** The Electrum server for address lookups. */
-export const indexerId = 'electrs-pruned'
+/**
+ * The Electrum servers for address lookups: Paul's Electrs Pruned (the default,
+ * and what every install from before 3.2.1:5 reads) or Fulcrum's BLAKE2b flavor
+ * (privkeyio/fulcrum-startos, `fulcrum` #blake). Both serve plaintext Electrum
+ * on 50001 over the bridge.
+ */
+export const indexerIds = ['electrs-pruned', 'fulcrum'] as const
+export type IndexerId = (typeof indexerIds)[number]
+export const defaultIndexerId: IndexerId = 'electrs-pruned'
+export const indexerElectrum: Record<
+  IndexerId,
+  { hostId: string; port: number }
+> = {
+  'electrs-pruned': { hostId: 'electrum', port: 50001 },
+  // privkeyio/fulcrum-startos startos/interfaces.ts: host 'main', 50001 plain.
+  fulcrum: { hostId: 'main', port: 50001 },
+}
 
 export const lndCertPath = `${lndMountpoint}/tls.cert`
 export const lndMacaroonPath = `${lndMountpoint}/data/chain/bitcoin/mainnet/readonly.macaroon`
 
-// The node's RPC cookie. Knots (BLAKE2b) Companion runs mainnet only, which keeps
-// its cookie at the volume root.
+// The node's RPC cookie. Both nodes run mainnet here and keep it at the root of
+// their `main` volume (Horizon's Knots: -rpccookiefile=/root/.bitcoin/.cookie,
+// that volume mounted at /root/.bitcoin).
 export const cookiePath = `${btcMountpoint}/.cookie`
 
 /** A bridge address is always `<ipv4>:<port>`; split it into a HOST/PORT pair. */
@@ -78,24 +109,24 @@ export const EXTERNAL_RETRY = {
   EXTERNAL_RETRY_INTERVAL: 5,
 }
 
-/** The node's RPC bridge address (`<ip>:18443`), `null` while it is absent. */
-export const nodeRpcBridge = (effects: T.Effects) =>
+/** The chosen node's RPC bridge address (`<ip>:<port>`), `null` while it is absent. */
+export const nodeRpcBridge = (effects: T.Effects, packageId: NodeId) =>
   sdk.host
     .getBridgeAddress(effects, {
-      packageId: nodeId,
-      hostId: knotsRpcHostId,
-      internalPort: knotsRpcPort,
+      packageId,
+      hostId: nodeRpc[packageId].hostId,
+      internalPort: nodeRpc[packageId].port,
       ssl: false,
     })
     .const()
 
-/** Electrs Pruned's plaintext Electrum bridge address, `null` while absent. */
-export const electrumBridge = (effects: T.Effects) =>
+/** The chosen indexer's plaintext Electrum bridge address, `null` while absent. */
+export const electrumBridge = (effects: T.Effects, packageId: IndexerId) =>
   sdk.host
     .getBridgeAddress(effects, {
-      packageId: indexerId,
-      hostId: 'electrum',
-      internalPort: 50001,
+      packageId,
+      hostId: indexerElectrum[packageId].hostId,
+      internalPort: indexerElectrum[packageId].port,
       ssl: false,
     })
     .const()

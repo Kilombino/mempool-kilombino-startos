@@ -54,8 +54,8 @@ are not probed (`TOR_PROXY=none`).
 | `db`       | `/var/lib/mysql`                             | MariaDB                        |
 | `nodesmap` | `/data` (nodes-map)                          | `dbip.mmdb`, `registry.json`, `public.json` |
 
-The node's `main` volume is mounted read-only at `/mnt/bitcoind` in `api` and `nodes-map` for the
-RPC cookie; with Lightning on, the chosen Lightning node's (Lightning Fork's or Lightning XBT's) `main` volume at `/mnt/lnd` in `api`.
+The chosen node's (Knots (BLAKE2b) Companion's or Bitcoin Knots') `main` volume is mounted read-only
+at `/mnt/bitcoind` in `api` and `nodes-map` for the RPC cookie, which both keep at its root; with Lightning on, the chosen Lightning node's (Lightning Fork's or Lightning XBT's) `main` volume at `/mnt/lnd` in `api`.
 
 ## Configuration
 
@@ -63,25 +63,45 @@ RPC cookie; with Lightning on, the chosen Lightning node's (Lightning Fork's or 
 `MEMPOOL.BLOCK_WEIGHT_UNITS` 800000, `POOLS_JSON_URL`/`POOLS_JSON_TREE_URL` pointing at
 `Kilombino/mempool-bip110` `main` with `AUTOMATIC_POOLS_UPDATE` on and an hourly
 `POOLS_UPDATE_DELAY` (new BLAKE2b miners get tagged), `CORE_RPC.COOKIE_PATH`
-`/mnt/bitcoind/.cookie`. `init/watchHosts.ts` writes the bridge addresses of the node
-(`CORE_RPC`), Electrs Pruned (`ELECTRUM`, and `MEMPOOL.BACKEND: electrum`) and, with Lightning on,
-the chosen Lightning node (`LND.REST_API_URL`).
+`/mnt/bitcoind/.cookie`. `init/watchHosts.ts` writes the bridge addresses of the chosen node
+(`CORE_RPC`), the chosen indexer (`ELECTRUM`, and `MEMPOOL.BACKEND: electrum`) and, with Lightning
+on, the chosen Lightning node (`LND.REST_API_URL`). The `nodes-map` daemon reads the chosen node's
+RPC with its cookie too.
 
 ## Dependencies
 
 | Package          | Kind     | Range               | Health checks                       |
 | ---------------- | -------- | ------------------- | ----------------------------------- |
-| `knots-blake2b`  | required | `>=29.4.3:0`        | `node`, `chain`                     |
-| `electrs-pruned` | required | `>=0.11.1:48`       | `electrs`, `sync`                   |
+| `knots-blake2b`  | optional, on when Bitcoin Node and Indexer picks it (default) | `>=29.4.3:0` | `node`, `chain` |
+| `bitcoind`       | optional, on when Bitcoin Node and Indexer picks it | `>=#knots:29.4.3:0` | `bitcoind` |
+| `electrs-pruned` | optional, on when Bitcoin Node and Indexer picks it (default) | `>=0.11.1:48` | `electrs`, `sync` |
+| `fulcrum`        | optional, on when Bitcoin Node and Indexer picks it | `>=#blake:2.1.2:0` | `primary`, `sync-progress` |
 | `lightning-fork` | optional, on when Enable Lightning picks it | `>=0.21.3-beta.16:0` | `lnd`, `sync-progress`, `chain-identity` |
 | `lightning-xbt` | optional, on when Enable Lightning picks it | `>=0.21.6-beta.23:0` | `lnd`, `sync-progress`, `chain-identity` |
 
-A critical task on `knots-blake2b` asks its Auto-Configure action for `prune: 0` and
-`txindex: true`: this fork resolves confirmed transactions with `getrawtransaction` and no block
+The node is one of two packages that follow the BLAKE2b chain:
+
+| Node            | RPC (host id, port) | Cookie            | Source |
+| --------------- | ------------------- | ----------------- | ------ |
+| `knots-blake2b` | `rpc`, 18443        | `main` volume root | [paulscode/knots-blake2b-startos](https://github.com/paulscode/knots-blake2b-startos) |
+| `bitcoind` #knots | `rpc`, 8332 (a proxy there when pruned) | `main` volume root | [horizon-btc/knots-startos](https://github.com/horizon-btc/knots-startos) (also re-signed on registry.kilombino.com) |
+
+and the indexer one of two Electrum servers, both plaintext on 50001 over the bridge: Electrs
+Pruned (host `electrum`) or [Fulcrum (BLAKE2b)](https://github.com/privkeyio/fulcrum-startos)
+(host `main`; its `primary` and `sync-progress` checks pass once it is synced). Electrs Pruned
+depends on `knots-blake2b` and Fulcrum (BLAKE2b) on `bitcoind`, so the natural pairs are
+Companion + Electrs Pruned and Bitcoin Knots + Fulcrum.
+
+A critical task on the chosen node asks its Auto-Configure action (`autoconfig` in both) for
+`prune: 0` and `txindex: true`: this fork resolves confirmed transactions with `getrawtransaction` and no block
 hash, which needs txindex (Mempool Pruned is the variant that does not).
 
 ## Actions
 
+- **Bitcoin Node and Indexer** (`node-and-indexer`) — Knots (BLAKE2b) Companion or Bitcoin Knots,
+  and Electrs Pruned or Fulcrum (BLAKE2b). Kept in `startos-store.json` (`node`, `indexer`;
+  missing = Companion and Electrs Pruned, so installs from before 3.2.1:5 are unchanged). Switching
+  node clears the full-node task left on the other one.
 - **Enable Lightning** (`enable-lightning`) — None, Lightning Fork or Lightning XBT: sets
   `LIGHTNING.ENABLED` with the LND backend against the chosen node's read-only macaroon, and keeps
   the choice in `startos-store.json` on the `config` volume (missing = Lightning Fork).
@@ -95,7 +115,7 @@ Only `config`. The database, the cache and the nodes map are rebuilt from the no
 
 ## Limitations
 
-- Needs an unpruned node with txindex.
+- Needs an unpruned node with txindex (Knots (BLAKE2b) Companion, or Bitcoin Knots 29.4.3 or later).
 - Onion nodes on the map only when connected to the node.
 - Pools list (GitHub) and prices (exchanges) need internet; the rest does not.
 

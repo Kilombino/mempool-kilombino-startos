@@ -93,6 +93,16 @@ const dict = {
   'The nodes map is not ready': 94,
   "- Lightning Fork: the Lightning tab shows the BLAKE2b chain's Lightning network as Lightning Fork on this server sees it.\n- Lightning XBT: the same, from Lightning XBT on this server.\n- None: the Lightning tab is hidden.": 96,
   'Lightning XBT': 97,
+  'Bitcoin Node and Indexer': 98,
+  'Choose the Bitcoin node and the Electrum server this explorer reads': 99,
+  'Bitcoin Node': 100,
+  "- Bitcoin Knots (BLAKE2b) Companion: Paul Lamb's node for the BLAKE2b chain (package knots-blake2b).\n- Bitcoin Knots: Bitcoin Knots under the standard Bitcoin id (package bitcoind), version 29.4.3 or later, as on the mempool.guide and Kilombino registries.\nEither one must be a full (unpruned) node with the transaction index on; a task asks for it.": 101,
+  'Bitcoin Knots (BLAKE2b) Companion': 102,
+  'Bitcoin Knots': 103,
+  'Electrum Server': 104,
+  "- Electrs Pruned: Paul Lamb's Electrum server, which runs on Bitcoin Knots (BLAKE2b) Companion.\n- Fulcrum (BLAKE2b): the BLAKE2b flavor of Fulcrum, which runs on Bitcoin Knots.\nThe one you choose must be installed, synced and running on this server.": 105,
+  'Electrs Pruned': 106,
+  'Fulcrum (BLAKE2b)': 107,
 } as const
 
 export type I18nKey = keyof typeof dict

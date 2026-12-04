@@ -1,5 +1,5 @@
 import { configJson } from '../fileModels/mempool-config.json'
-import { storeJson } from '../fileModels/store.json'
+import { chosenIndexer, chosenNode, storeJson } from '../fileModels/store.json'
 import { sdk } from '../sdk'
 import {
   electrumBridge,
@@ -10,7 +10,8 @@ import {
 } from '../utils'
 
 /**
- * Pins the node's, Electrs Pruned's and (with Lightning on) the chosen
+ * Pins the chosen node's (Knots (BLAKE2b) Companion or Bitcoin Knots), the
+ * chosen indexer's (Electrs Pruned or Fulcrum) and (with Lightning on) the chosen
  * Lightning node's (Lightning Fork or Lightning XBT)
  * bridge addresses into mempool-config.json. Each read is reactive, so this
  * re-runs, and main restarts the backend, only when an address changes. An
@@ -21,8 +22,8 @@ export const watchHosts = sdk.setupOnInit(async (effects, _) => {
   const lightning = await settled(() =>
     configJson.read((c) => c.LIGHTNING).const(effects),
   )
-  const node = await nodeRpcBridge(effects)
-  const electrum = await electrumBridge(effects)
+  const node = await nodeRpcBridge(effects, await chosenNode(effects))
+  const electrum = await electrumBridge(effects, await chosenIndexer(effects))
   const lightningNode = lightning?.ENABLED
     ? ((await settled(() =>
         storeJson.read((s) => s.lightningNode).const(effects),
