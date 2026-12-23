@@ -7,7 +7,7 @@
 The explorer of [mempool.kilombino.com](https://mempool.kilombino.com) for the Bitcoin BLAKE2b
 chain (BTC), packaged for StartOS 0.4. It is [Kilombino/mempool-bip110](https://github.com/Kilombino/mempool-bip110),
 a fork of Paul Lamb's [mempool-bip110](https://github.com/paulscode/mempool-bip110) (itself based on
-Retropex's fork of [The Mempool Open Source Project®](https://github.com/mempool/mempool) 3.2.1).
+Retropex's fork of [The Mempool Open Source Project®](https://github.com/mempool/mempool)), now on upstream mempool v3.3.3.
 The packaging is adapted from Paul Lamb's [Mempool Pruned](https://github.com/paulscode/mempool-pruned-startos)
 and his retired [Mempool BIP-110](https://github.com/paulscode/mempool-bip110-startos) wrappers.
 

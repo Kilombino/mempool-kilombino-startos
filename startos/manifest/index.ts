@@ -15,21 +15,21 @@ export const manifest = setupManifest({
     frontend: {
       source: {
         dockerTag:
-          'ghcr.io/kilombino/mempool-kilombino-frontend:v3.2.1-k5@sha256:c10f3f7f77cecd095b23a0117ca8c1aeab7870b5c1bb4720b4fa5ec407db5feb',
+          'ghcr.io/kilombino/mempool-kilombino-frontend:v3.3.3-k6@sha256:0263ec7c9a61c9e901d6f15e13f5507a45d3872cbbc038177521c71525f3bece',
       },
       arch: ['x86_64', 'aarch64'],
     },
     backend: {
       source: {
         dockerTag:
-          'ghcr.io/kilombino/mempool-kilombino-backend:v3.2.1-k5@sha256:c2293aa1750ad158c341879aa1deabaca0f5bd23e96e129d3ebb71a0fbe1d290',
+          'ghcr.io/kilombino/mempool-kilombino-backend:v3.3.3-k6@sha256:ce0058e04bae4ac86b0da500e487fdfbc4ce8403b22833c184932476ad0ff891',
       },
       arch: ['x86_64', 'aarch64'],
     },
     'nodes-map': {
       source: {
         dockerTag:
-          'ghcr.io/kilombino/mempool-kilombino-nodes-map:v3.2.1-k5@sha256:1b7d90dcc074dfbecf8228ac13b5108461235bf22dee76d4aae784fcdfbada6d',
+          'ghcr.io/kilombino/mempool-kilombino-nodes-map:v3.3.3-k6@sha256:5740252e8bdca5c86f57ef1a66ca0cf75f7abaddd4bcb4e7d1d079c173d52b6c',
       },
       arch: ['x86_64', 'aarch64'],
     },
