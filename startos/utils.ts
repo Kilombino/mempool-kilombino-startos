@@ -39,15 +39,16 @@ export const btcMountpoint = '/mnt/bitcoind'
 export const lndMountpoint = '/mnt/lnd'
 
 /**
- * The nodes this explorer can read, both Knots on the BLAKE2b chain: Paul's
- * Knots (BLAKE2b) Companion (`knots-blake2b`, the default and what every install
- * from before 3.2.1:5 reads) or Bitcoin Knots under the standard `bitcoind` id
- * (Horizon's package, also on mempool.guide and registry.kilombino.com). Each
- * keeps its RPC cookie at the root of its `main` volume.
+ * The nodes this explorer can read, both Knots on the BLAKE2b chain: Bitcoin
+ * Knots under the standard `bitcoind` id (Horizon's package, also on
+ * mempool.guide and registry.kilombino.com; the default for installs from
+ * 3.3.3:1 on) or Paul's Knots (BLAKE2b) Companion (`knots-blake2b`, the default
+ * before 3.3.3:1, which that version's migration writes down for installs that
+ * never chose). Each keeps its RPC cookie at the root of its `main` volume.
  */
 export const nodeIds = ['knots-blake2b', 'bitcoind'] as const
 export type NodeId = (typeof nodeIds)[number]
-export const defaultNodeId: NodeId = 'knots-blake2b'
+export const defaultNodeId: NodeId = 'bitcoind'
 /** The RPC host and port each node binds; read on the LXC bridge. */
 export const nodeRpc: Record<NodeId, { hostId: string; port: number }> = {
   'knots-blake2b': { hostId: knotsRpcHostId, port: knotsRpcPort },
@@ -63,14 +64,15 @@ export const nodeRpc: Record<NodeId, { hostId: string; port: number }> = {
 export const lightningIds = ['lightning-fork', 'lightning-xbt'] as const
 export type LightningId = (typeof lightningIds)[number]
 /**
- * The Electrum servers for address lookups: Paul's Electrs Pruned (the default,
- * and what every install from before 3.2.1:5 reads) or Fulcrum's BLAKE2b flavor
- * (privkeyio/fulcrum-startos, `fulcrum` #blake). Both serve plaintext Electrum
- * on 50001 over the bridge.
+ * The Electrum servers for address lookups: Fulcrum's BLAKE2b flavor
+ * (privkeyio/fulcrum-startos, `fulcrum` #blake; the default from 3.3.3:1 on) or
+ * Paul's Electrs Pruned (the default before 3.3.3:1, written down by that
+ * version's migration for installs that never chose). Both serve plaintext
+ * Electrum on 50001 over the bridge.
  */
 export const indexerIds = ['electrs-pruned', 'fulcrum'] as const
 export type IndexerId = (typeof indexerIds)[number]
-export const defaultIndexerId: IndexerId = 'electrs-pruned'
+export const defaultIndexerId: IndexerId = 'fulcrum'
 export const indexerElectrum: Record<
   IndexerId,
   { hostId: string; port: number }

@@ -17,9 +17,10 @@ import {
 // XBT (the same node software under its own package id). Missing, as on every
 // install from before 3.2.1:4, it is Lightning Fork, the only one then offered.
 // node and indexer are the Bitcoin node and the Electrum server the explorer
-// reads (Bitcoin Node and Indexer). Missing, as on every install from before
-// 3.2.1:5, they are Knots (BLAKE2b) Companion and Electrs Pruned, the only ones
-// then offered.
+// reads (Bitcoin Node and Indexer). Missing, they are the defaults: Bitcoin
+// Knots and Fulcrum (BLAKE2b). Before 3.3.3:1 missing meant Knots (BLAKE2b)
+// Companion and Electrs Pruned; 3.3.3:1's migration writes those down for an
+// earlier install that never chose, so it keeps reading them.
 const shape = z.object({
   lightningNode: z.enum(lightningIds).catch('lightning-fork'),
   node: z.enum(nodeIds).catch(defaultNodeId),

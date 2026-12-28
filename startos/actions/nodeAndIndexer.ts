@@ -1,7 +1,7 @@
 import { chosenIndexer, chosenNode, storeJson } from '../fileModels/store.json'
 import { i18n } from '../i18n'
 import { sdk } from '../sdk'
-import { nodeIds } from '../utils'
+import { defaultIndexerId, defaultNodeId, nodeIds } from '../utils'
 const { InputSpec, Value } = sdk
 
 // Both nodes are Knots on the BLAKE2b chain and both indexers serve it, so the
@@ -12,7 +12,7 @@ const inputSpec = InputSpec.of({
     description: i18n(
       "- Bitcoin Knots (BLAKE2b) Companion: Paul Lamb's node for the BLAKE2b chain (package knots-blake2b).\n- Bitcoin Knots: Bitcoin Knots under the standard Bitcoin id (package bitcoind), version 29.4.3 or later, as on the mempool.guide and Kilombino registries.\nEither one must be a full (unpruned) node with the transaction index on; a task asks for it.",
     ),
-    default: 'knots-blake2b',
+    default: defaultNodeId,
     values: {
       'knots-blake2b': i18n('Bitcoin Knots (BLAKE2b) Companion'),
       bitcoind: i18n('Bitcoin Knots'),
@@ -23,7 +23,7 @@ const inputSpec = InputSpec.of({
     description: i18n(
       "- Electrs Pruned: Paul Lamb's Electrum server, which runs on Bitcoin Knots (BLAKE2b) Companion.\n- Fulcrum (BLAKE2b): the BLAKE2b flavor of Fulcrum, which runs on Bitcoin Knots.\nThe one you choose must be installed, synced and running on this server.",
     ),
-    default: 'electrs-pruned',
+    default: defaultIndexerId,
     values: {
       'electrs-pruned': i18n('Electrs Pruned'),
       fulcrum: i18n('Fulcrum (BLAKE2b)'),

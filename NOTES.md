@@ -46,7 +46,9 @@ start-cli s9pk inspect mempool-kilombino_x86_64.s9pk manifest | jq '.id,.version
 ## Node and indexer choice (3.2.1:5)
 
 `startos-store.json` `node` (`knots-blake2b` | `bitcoind`) and `indexer` (`electrs-pruned` |
-`fulcrum`), missing = Companion + Electrs Pruned. Contracts, from the packages themselves:
+`fulcrum`), missing = Bitcoin Knots + Fulcrum since 3.3.3:1 (before: Companion + Electrs Pruned,
+which 3.3.3:1's `up` writes into the store of earlier installs that never chose). Contracts, from
+the packages themselves:
 
 - Horizon's Knots (`bitcoind` #knots, horizon-btc/knots-startos, s9pk in
   /mnt/datos2/xbt-apps/knots-s9pk): host `rpc` port 8332, volume `main` mounted at /root/.bitcoin

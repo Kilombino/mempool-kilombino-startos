@@ -37,3 +37,4 @@ verified, tried, and decided belongs in the commit message and the PR body.
 - **The images are built from the `mempool/` submodule outside `make`**, with `build-images.sh` in the Umbrel build repo (see `NOTES.md`); `make` only packs tags already in the local docker. Packing the second architecture needs that arch's image loaded under the same tag first.
 - **Changes to the explorer go to Kilombino/mempool-bip110, then the submodule moves**; nothing here patches it.
 - **Keep `BLOCK_WEIGHT_UNITS` and the pools URLs enforced in the file model**: an older or hand-edited config must not fall back to upstream's 4M weight or mempool.space's pools list.
+- **On the next version bump, spin 3.3.3:1 off to `startos/versions/` before editing `current.ts`**: its `up` writes the pre-3.3.3:1 node/indexer defaults (Companion, Electrs Pruned) into the store of installs that never chose, and bumping in place would drop it, silently moving those installs to Bitcoin Knots and Fulcrum.
